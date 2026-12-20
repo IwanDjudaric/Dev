@@ -1,0 +1,62 @@
+.plate {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.plate * {
+  transform-box: fill-box;
+}
+
+.melt {
+  transform-origin: 0 50%;
+}
+
+.wave {
+  transform-origin: 50% 100%;
+}
+
+.shirt {
+  transform-origin: 50% 50%;
+}
+
+/* Hover is driven by the project row (li:hover), see WorkIndex. Lengths
+   are SVG user units: the viewBox is 4 units wide. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sun,
+  .melt,
+  .ball,
+  .drop,
+  .shirt {
+    transition: transform 500ms var(--ease);
+  }
+
+  .wave {
+    transition: transform 500ms var(--ease) var(--d, 0ms);
+  }
+
+  :global(.row):hover .melt {
+    transform: scaleX(0.8);
+  }
+
+  :global(.row):hover .sun {
+    transform: translateY(0.25px);
+  }
+
+  :global(.row):hover .wave {
+    transform: scaleY(0.25);
+  }
+
+  :global(.row):hover .ball {
+    transform: translate(-1.8px, 1.2px);
+  }
+
+  :global(.row):hover .shirt {
+    transform: translate(-0.3px, 0.25px) scale(1.18);
+  }
+
+  :global(.row):hover .drop {
+    transform: translateY(0.35px);
+  }
+}

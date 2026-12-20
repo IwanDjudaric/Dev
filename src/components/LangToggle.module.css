@@ -1,0 +1,71 @@
+/* Set apart from the nav by a hairline so it reads as its own control. */
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-left: 14px;
+  border-left: 1px solid var(--ink-45);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font-size: var(--t-meta);
+  letter-spacing: 0.06em;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: transparent;
+}
+
+/* 10px indicator: solid disc when active, ring when not. */
+.btn::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+
+.btn[aria-pressed='true'] {
+  cursor: default;
+  text-decoration-color: currentColor;
+}
+
+.btn[aria-pressed='true']::before {
+  background: var(--ink);
+}
+
+@media (hover: hover) {
+  .btn[aria-pressed='false']:hover::before {
+    background: var(--ink-45);
+  }
+  .btn[aria-pressed='false']:hover {
+    text-decoration-color: var(--ink-45);
+  }
+}
+
+@media (forced-colors: active) {
+  .btn {
+    text-decoration-line: none;
+  }
+  .btn[aria-pressed='true'] {
+    text-decoration-line: underline;
+  }
+  .btn::before {
+    border-color: ButtonText;
+  }
+  .btn[aria-pressed='true']::before {
+    background: ButtonText;
+  }
+}

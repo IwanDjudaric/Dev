@@ -1,0 +1,182 @@
+/* The one inversion: paper on ink. Still: no reveal motion on the plate
+   beyond the shared opener. */
+.plate {
+  background: var(--ink);
+  color: var(--paper);
+  scroll-margin-top: 16px;
+}
+
+.plate ::selection {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.plate :focus-visible {
+  outline-color: var(--paper);
+  outline-offset: 4px;
+}
+
+.section {
+  padding-bottom: 0;
+}
+
+.emailRow {
+  grid-column: content-start / content-end;
+  margin-top: 4rem;
+}
+
+.email {
+  font-size: var(--t-email);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.14em;
+}
+
+.email:hover,
+.email:focus-visible {
+  text-decoration-thickness: 0.1em;
+}
+
+/* ---------- Horizon row: socials and the rising half-disc ---------- */
+.horizon {
+  grid-column: full-start / full-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: 4rem;
+}
+
+.socials {
+  grid-column: content-start / content-end;
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+}
+
+.social {
+  font-size: var(--t-head);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  text-decoration-color: transparent;
+}
+
+.social:hover,
+.social:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+.compo {
+  display: none;
+}
+
+.band {
+  grid-column: full-start / full-end;
+  margin-top: 2rem;
+}
+
+.line {
+  grid-column: full-start / full-end;
+  height: 1px;
+  background: var(--paper);
+}
+
+.foot {
+  grid-column: content-start / content-end;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--gutter);
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  min-height: 44px;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: transparent;
+}
+
+.top:hover,
+.top:focus-visible {
+  text-decoration-color: currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .email,
+  .social,
+  .top {
+    transition:
+      text-decoration-thickness 200ms var(--ease),
+      text-decoration-color 200ms var(--ease);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .plate {
+    scroll-margin-top: 80px;
+  }
+
+  .horizon {
+    margin-top: 6rem;
+  }
+
+  .socials {
+    grid-column: 2 / 6;
+    grid-row: 1;
+  }
+
+  .compo {
+    display: block;
+    grid-column: 6 / full-end;
+    grid-row: 1;
+  }
+
+  .band {
+    display: none;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .socials {
+    grid-column: 2 / 8;
+  }
+
+  .compo {
+    grid-column: 9 / full-end;
+  }
+}
+
+@media (forced-colors: active) {
+  .social,
+  .top {
+    text-decoration-line: none;
+  }
+  .social:hover,
+  .social:focus-visible,
+  .top:hover,
+  .top:focus-visible {
+    text-decoration-line: underline;
+  }
+  .plate {
+    background: Canvas;
+    color: CanvasText;
+  }
+  .line {
+    background: CanvasText;
+  }
+}

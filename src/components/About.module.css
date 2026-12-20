@@ -1,0 +1,94 @@
+/* ---------- Mobile / tablet: band, essay, facts stacked ---------- */
+.band {
+  grid-column: full-start / full-end;
+  margin-top: 3rem;
+}
+
+.compo {
+  display: none;
+}
+
+.essay {
+  grid-column: content-start / content-end;
+  margin-top: 3rem;
+  max-width: 62ch;
+  hyphens: auto;
+}
+
+/* Drop cap: three lines deep where supported, nothing faked elsewhere. */
+@supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+  .essay::first-letter {
+    -webkit-initial-letter: 3;
+    initial-letter: 3;
+    font-weight: 300;
+    font-variation-settings: 'opsz' 72;
+    margin-inline-end: 0.12em;
+  }
+}
+
+.facts {
+  grid-column: content-start / content-end;
+  margin-top: 4rem;
+}
+
+.fact {
+  padding-block: 1rem;
+  border-top: 1px solid var(--ink-45);
+}
+
+.fact dd {
+  margin-top: 0.5rem;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .essay {
+    grid-column: 2 / 9;
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gutter);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--ink-45);
+  }
+
+  .fact {
+    padding: 0;
+    border-top: 0;
+  }
+}
+
+/* ---------- Desktop: composition | essay | marginalia ---------- */
+@media (min-width: 1024px) {
+  .band {
+    display: none;
+  }
+
+  .compo {
+    display: block;
+    grid-column: full-start / 5;
+    grid-row: 3;
+    align-self: end;
+  }
+
+  .essay {
+    grid-column: 5 / 11;
+    grid-row: 3;
+    margin-top: 4rem;
+  }
+
+  .facts {
+    grid-column: 11 / content-end;
+    grid-row: 3;
+    align-self: start;
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    padding: 0 0 0 var(--gutter);
+    border-top: 0;
+    border-left: 1px solid var(--ink-45);
+  }
+}

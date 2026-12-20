@@ -1,0 +1,159 @@
+.hero {
+  padding-top: 2rem;
+  padding-bottom: 4rem;
+  /* scroll timeline that drives the overprinted disc's drift */
+  view-timeline: --hero block;
+}
+
+/* ---------- Name ---------- */
+.h1 {
+  grid-column: content-start / content-end;
+  margin-top: 2rem;
+  font-size: var(--t-display);
+  font-weight: 300;
+  font-variation-settings: 'opsz' 72;
+  line-height: 0.86;
+  letter-spacing: -0.03em;
+}
+
+.n1,
+.n2 {
+  display: block;
+  white-space: nowrap;
+}
+
+.role {
+  display: block;
+  margin-top: 1.5rem;
+  font-size: var(--t-head);
+  font-style: italic;
+  font-weight: 400;
+  font-variation-settings: normal;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* ---------- The one 12px bar ---------- */
+.bar {
+  grid-column: full-start / full-end;
+  height: 8px;
+  margin-top: 2rem;
+  background: var(--ink);
+}
+
+/* ---------- Mobile band ---------- */
+.band {
+  grid-column: full-start / full-end;
+}
+
+/* ---------- Lede + place ---------- */
+.text {
+  grid-column: content-start / content-end;
+  padding-top: 2rem;
+}
+
+.lede {
+  max-width: 34ch;
+}
+
+.based {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.place {
+  font-size: var(--t-body);
+}
+
+.compo {
+  display: none;
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .hero {
+    padding-bottom: 6rem;
+  }
+
+  .h1 {
+    margin-top: 3rem;
+  }
+
+  .n2,
+  .role {
+    margin-left: var(--C);
+  }
+
+  .bar {
+    grid-column: content-start / full-end;
+    height: 12px;
+    margin-top: 3rem;
+  }
+
+  .band {
+    display: none;
+  }
+
+  .text {
+    grid-column: 2 / 6;
+    padding-top: 3rem;
+  }
+
+  .based {
+    margin-top: 3rem;
+  }
+
+  .compo {
+    display: block;
+    grid-column: 6 / full-end;
+    align-self: start;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1024px) {
+  .n2,
+  .role {
+    margin-left: calc(2 * var(--C));
+  }
+
+  .text {
+    grid-column: 2 / 7;
+  }
+
+  .compo {
+    grid-column: 8 / full-end;
+  }
+}
+
+/* ---------- Load motion: the H1 never animates (it is the LCP) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .bar {
+    transform-origin: left center;
+    animation: draw 600ms var(--ease) both;
+  }
+
+  .text {
+    animation: fade 400ms var(--ease) 500ms both;
+  }
+}
+
+@keyframes draw {
+  from {
+    scale: 0 1;
+  }
+  to {
+    scale: 1 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,41 +1,48 @@
 # Iwan Djudaric — Portfolio
 
-Personal portfolio site, built with React and Vite. Single-page, bilingual (EN/NL), with a project index, about section, and contact links.
+Personal portfolio site, built with Next.js and TypeScript. Single page, bilingual (EN/NL), with a project index, about section and contact links. The design is editorial: Newsreader and Schibsted Grotesk type on a 4/8/12-column grid, using two inks (`#cccacb` paper, `#594f52` ink) and abstract geometric compositions drawn in inline SVG.
 
 Live at [iwandjudaric.github.io/Dev](https://iwandjudaric.github.io/Dev/).
 
 ## Stack
 
-- React 19 + Vite
-- Plain CSS (no framework) — scroll-reveal and pointer-tilt effects via small custom hooks
-- Locale switching (EN/NL) with content in [`src/copy.js`](src/copy.js)
+- Next.js (App Router) + TypeScript, exported as a static site
+- Plain CSS: global tokens and grid in `src/app/globals.css`, plus a CSS Module per component
+- Fonts self-hosted through `next/font/google`
+- Locale switching (EN/NL) with content in [`src/content/copy.ts`](src/content/copy.ts)
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000/
 ```
 
 Other scripts:
 
 ```bash
-npm run build    # production build to dist/
-npm run preview  # preview the production build locally
-npm run lint      # eslint
+npm run build      # static export to out/
+npm run lint       # eslint
+npm run typecheck  # tsc --noEmit
 ```
 
 ## Structure
 
 ```
 src/
-  App.jsx      # page layout and interaction hooks (scroll reveal, tilt)
-  copy.js      # all site copy, per locale, plus locale-independent project facts
-  App.css      # styling
+  app/
+    layout.tsx      # <html>, fonts, metadata
+    page.tsx        # the page, section by section
+    globals.css     # colour tokens, grid, type roles, reveal motion
+    icon.svg        # favicon
+  components/       # Header, Hero, WorkIndex, About, Contact, compositions, Plate…
+  content/
+    copy.ts         # all site copy, per locale, plus locale-independent project facts
+    links.ts        # email + social URLs, section order
 ```
 
-Content (hero text, project descriptions, about, translations) lives in `src/copy.js` — update that file rather than `App.jsx` to change what the site says.
+Content (hero text, project descriptions, about, translations) lives in `src/content/copy.ts`. Edit that file, not the components, to change what the site says.
 
 ## Deployment
 
-Built for GitHub Pages as a project page, hence the `/Dev/` base path in `vite.config.js`. Adjust that if the repo is renamed or deployed elsewhere.
+GitHub Actions builds the static export and publishes `out/` to GitHub Pages. The site is a project page, so `basePath` in `next.config.ts` is `/Dev`. Change it if the repo is renamed or deployed somewhere else.
